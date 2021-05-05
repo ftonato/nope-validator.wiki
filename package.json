@@ -1,0 +1,9 @@
+{
+  "name": "nope-validator.wiki",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/bvego/nope-validator.wiki.git",
+  "author": "bvego <bruno.vego@gmail.com>",
+  "license": "MIT",
+  "dependencies": {}
+}

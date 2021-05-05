@@ -1,16 +1,4 @@
-# Nope Primitive Documentation
-
-`boolean`, `date`, `number`, and `string` implement the `Primitive` API.
-
-- [when](#when)
-- [oneOf](#oneOf)
-- [notOneOf](#notOneOf)
-- [required](#required)
-- [notAllowed](#notAllowed)
-- [test](#test)
-- [validate](#validate)
-
----
+.ignore
 
 ## when
 
