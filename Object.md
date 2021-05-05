@@ -12,17 +12,13 @@ Example:
 
 ```js
 const schema = Nope.object().shape({
-  name: Nope.string()
-    .atMost(15)
-    .required(),
-  email: Nope.string()
-    .email('Please provide a valid email')
-    .required(),
+  name: Nope.string().atMost(15).required(),
+  email: Nope.string().email("Please provide a valid email").required(),
 });
 
 const errors = schema.validate({
-  name: 'Test',
-  email: 'invalidemail',
+  name: "Test",
+  email: "invalidemail",
 });
 
 console.log(errors); // { email: 'Please provide a valid email', }
@@ -42,22 +38,20 @@ Example:
 const baseSchema = Nope.object().shape({
   password: Nope.string().atLeast(5),
   confirmPassword: Nope.string()
-    .oneOf([Nope.ref('password')], "Passwords don't match")
+    .oneOf([Nope.ref("password")], "Passwords don't match")
     .required(),
 });
 
 const userSchema = Nope.object()
   .extend(baseSchema)
   .shape({
-    name: Nope.string()
-      .atLeast(4)
-      .required(),
+    name: Nope.string().atLeast(4).required(),
   });
 
 userSchema.validate({
-  name: 'Jonathan',
-  password: 'birdybird',
-  confirmPassworod: 'burdyburd',
+  name: "Jonathan",
+  password: "birdybird",
+  confirmPassworod: "burdyburd",
 }); // returns { confirmPassword: 'Passwords don\'t match' }
 ```
 
@@ -72,13 +66,15 @@ Signature:
 Example:
 
 ```js
-const schema = Nope.object().shape({
-  name: Nope.string().atLeast(5),
-}).noUnknown('no unknown keys');
+const schema = Nope.object()
+  .shape({
+    name: Nope.string().atLeast(5),
+  })
+  .noUnknown("no unknown keys");
 
 schema.validate({
-  name: 'Jonathan',
-  password: 'birdybird',
+  name: "Jonathan",
+  password: "birdybird",
 }); // returns 'no unknown keys';
 ```
 
@@ -106,23 +102,22 @@ Example:
 
 ```js
 const schema = Nope.object().shape({
-    foo: Nope.array().of(
-      Nope.object().shape({
-        loose: Nope.boolean(),
-        bar: Nope.string().when('loose', {
-          is: true,
-          then: Nope.string().max(5, 'tooLong'),
-          otherwise: Nope.string().min(5, 'tooShort'),
-        }),
+  foo: Nope.array().of(
+    Nope.object().shape({
+      loose: Nope.boolean(),
+      bar: Nope.string().when("loose", {
+        is: true,
+        then: Nope.string().max(5, "tooLong"),
+        otherwise: Nope.string().min(5, "tooShort"),
       }),
-    ),
-  });
+    })
+  ),
+});
 
-  const rootValue = {
-    foo: [{ bar: '123' }, { bar: '123456', loose: true }],
-  };
+const rootValue = {
+  foo: [{ bar: "123" }, { bar: "123456", loose: true }],
+};
 
-  schema.validateAt('foo[0].bar', rootValue); // returns 'tooShort';
-  schema.validateAt('foo[1].bar', rootValue); // returns 'tooLong';
+schema.validateAt("foo[0].bar", rootValue); // returns 'tooShort';
+schema.validateAt("foo[1].bar", rootValue); // returns 'tooLong';
 ```
-

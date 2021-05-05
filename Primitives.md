@@ -18,57 +18,51 @@ Signature:
 
 `then` - schema in case `is` param is truthy
 
-`otherwise` - schema in case the `is` param is falsy 
+`otherwise` - schema in case the `is` param is falsy
 
 Example:
 
 ```js
 const schema = Nope.object().shape({
   check: Nope.boolean().required(),
-  test: Nope.string().when('check', {
+  test: Nope.string().when("check", {
     is: true,
-    then: Nope.string()
-      .atLeast(5, 'minError')
-      .required(),
-    otherwise: Nope.string()
-      .atMost(5)
-      .required(),
+    then: Nope.string().atLeast(5, "minError").required(),
+    otherwise: Nope.string().atMost(5).required(),
   }),
 });
 
 schema.validate({
   check: true,
-  test: 'test',
+  test: "test",
 }); // { test: 'minError' }
+
 // or as a predicate
 const schema2 = Nope.object().shape({
   check: Nope.boolean(),
   check2: Nope.boolean(),
-  test: Nope.string().when(['check', 'check2'], {
+  test: Nope.string().when(["check", "check2"], {
     is: (check, check2) => check && check2,
-    then: Nope.string()
-      .atLeast(5, 'minError')
-      .required(),
-    otherwise: Nope.string()
-      .atMost(5)
-      .required(),
+    then: Nope.string().atLeast(5, "minError").required(),
+    otherwise: Nope.string().atMost(5).required(),
   }),
 });
+
 schema.validate({
   check: true,
   check2: false,
-  test: 'testing',
+  test: "testing",
 }); // { test: 'maxError' }
 ```
 
 ```js
 const schema = Nope.object().shape({
-  shouldCreateUser: Nope.boolean().required('reqbool'),
+  shouldCreateUser: Nope.boolean().required("reqbool"),
   user: Nope.object().shape({
-    name: Nope.string().when('../shouldCreateUser', {
+    name: Nope.string().when("../shouldCreateUser", {
       is: (str) => !!str,
-      then: Nope.string().required('required'),
-      otherwise: Nope.string().notAllowed('not allowed'),
+      then: Nope.string().required("required"),
+      otherwise: Nope.string().notAllowed("not allowed"),
     }),
   }),
 });
@@ -76,7 +70,7 @@ const schema = Nope.object().shape({
 const validInput1 = {
   shouldCreateUser: true,
   user: {
-    name: 'user name',
+    name: "user name",
   },
 };
 const invalidInput1 = {
@@ -89,12 +83,12 @@ const invalidInput1 = {
 expect(schema.validate(validInput1)).toEqual(undefined);
 expect(schema.validate(invalidInput1)).toEqual({
   user: {
-    name: 'required',
+    name: "required",
   },
 });
 ```
 
-***
+---
 
 ### oneOf
 
@@ -107,16 +101,12 @@ Signature:
 Example
 
 ```js
-Nope.string()
-  .oneOf(['a', 'b', 'c'])
-  .validate('b'); // returns undefined
+Nope.string().oneOf(["a", "b", "c"]).validate("b"); // returns undefined
 
-Nope.string()
-  .oneOf(['a', 'b', 'c'])
-  .validate('d'); // returns the error message
+Nope.string().oneOf(["a", "b", "c"]).validate("d"); // returns the error message
 ```
 
-***
+---
 
 ### notOneOf
 
@@ -129,13 +119,9 @@ Signature:
 Example:
 
 ```js
-Nope.string()
-  .notOneOf([1, 2, 3])
-  .validate(5); // returns undefined
+Nope.string().notOneOf([1, 2, 3]).validate(5); // returns undefined
 
-Nope.string()
-  .notOneOf([1, 2, 3])
-  .validate(2); // returns the error message
+Nope.string().notOneOf([1, 2, 3]).validate(2); // returns the error message
 ```
 
 ### Required
@@ -149,16 +135,12 @@ Signature:
 Example:
 
 ```js
-Nope.string()
-  .required()
-  .validate('b'); // returns undefined
+Nope.string().required().validate("b"); // returns undefined
 
-Nope.string()
-  .required()
-  .validate(); // returns the error message
+Nope.string().required().validate(); // returns the error message
 ```
 
-***
+---
 
 ### notAllowed
 
@@ -170,17 +152,13 @@ Signature:
 
 Example:
 
-```
-Nope.string()
-  .notAllowed()
-  .validate(null); // returns undefined
+```js
+Nope.string().notAllowed().validate(null); // returns undefined
 
-Nope.string()
-  .notAllowed()
-  .validate('42'); // returns the error message
+Nope.string().notAllowed().validate("42"); // returns the error message
 ```
 
-***
+---
 
 ### test
 
@@ -194,15 +172,15 @@ Example:
 
 ```js
 Nope.string()
-  .test(a => (a === '42' ? undefined : 'Must be 42'))
-  .validate('42'); // returns undefined
+  .test((a) => (a === "42" ? undefined : "Must be 42"))
+  .validate("42"); // returns undefined
 
 Nope.string()
-  .test(a => (a === '42' ? undefined : 'Must be 42'))
-  .validate('41'); // returns the error message
+  .test((a) => (a === "42" ? undefined : "Must be 42"))
+  .validate("41"); // returns the error message
 ```
 
-***
+---
 
 ### validate
 

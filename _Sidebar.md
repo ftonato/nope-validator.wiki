@@ -1,3 +1,7 @@
-# Table of contents
+## Table of contents
 
-Test
+### Documentation
+
+- [[Primitives|Primitives]]
+- [[Object|Object]]
+- [[Reference|Reference]]
