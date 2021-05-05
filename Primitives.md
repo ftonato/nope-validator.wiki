@@ -2,6 +2,14 @@
 
 `boolean`, `date`, `number`, and `string` implement the `Primitive` API.
 
+- [when](#when)
+- [oneOf](#oneOf)
+- [notOneOf](#notOneOf)
+- [required](#required)
+- [notAllowed](#notAllowed)
+- [test](#test)
+- [validate](#validate)
+
 ### when
 
 Conditional validation of a key
@@ -124,7 +132,7 @@ Nope.string().notOneOf([1, 2, 3]).validate(5); // returns undefined
 Nope.string().notOneOf([1, 2, 3]).validate(2); // returns the error message
 ```
 
-### Required
+### required
 
 Asserts if the entry is not nil (undefined or null)
 

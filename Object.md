@@ -1,5 +1,12 @@
 # Nope Object Documentation
 
+- [shape](#shape)
+- [extend](#extend)
+- [noUnknown](#noUnknown)
+- [validate](#validate)
+- [validateAt](#validateAt)
+- **Missing: validateAsync**
+
 ### shape
 
 Sets the shape of the object. Use Nope validators as values
