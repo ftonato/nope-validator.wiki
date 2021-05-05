@@ -140,7 +140,7 @@ If you plan to use async validations, you should use this instead [validate](#va
 
 Signature:
 
-`validateAsync(entry: object, context?: object)
+`validateAsync(entry: object, context?: object)`
 
 Example:
 
