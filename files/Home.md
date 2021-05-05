@@ -11,3 +11,9 @@ To get started, check out the sidebar or these links below:
 - [[Array|Array]]
 - [[Object|Object]]
 - [[Reference|Reference]]
+
+### Note on async validation
+
+If you are planning to use asynchronous validation, please use .validateAsync.
+
+Also, if you are validating the shape of an array, it is important to use `ofAsync` instead of `of`.

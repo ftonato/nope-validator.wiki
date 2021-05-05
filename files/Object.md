@@ -5,7 +5,7 @@
 - [noUnknown](#noUnknown)
 - [validate](#validate)
 - [validateAt](#validateAt)
-- **Missing: validateAsync**
+- [validateAsync](#validateAsync)
 
 ---
 
@@ -89,11 +89,14 @@ schema.validate({
 
 ## validate
 
-Run the validators against the passed entry. Note that this function is synchronous and will not resolve promises. For resolving promises see validateAsync
+Run the validators against the passed entry. Note that this function is synchronous and will not resolve promises. For resolving promises see [validateAsync](#validateAsync)
 
 Signature:
 
-`validate(entry: object)`
+`validate(entry: object, context?: object, options?: { abortEarly?: boolean })`
+
+`context` - Outside params that you can reference in the schema
+`options.abortEarly` - If an error is found, stop executing the rest of the schema and return it
 
 Example:
 
@@ -129,4 +132,32 @@ const rootValue = {
 
 schema.validateAt("foo[0].bar", rootValue); // returns 'tooShort';
 schema.validateAt("foo[1].bar", rootValue); // returns 'tooLong';
+```
+
+## validateAsync
+
+If you plan to use async validations, you should use this instead [validate](#validate)
+
+Signature:
+
+`validateAsync(entry: object, context?: object)
+
+Example:
+
+```js
+const schema = Nope.object().shape({
+  username: Nope.string().test((str) => {
+    if (str) {
+      return Promise.resolve(undefined);
+    }
+
+    return Promise.reject("str");
+  }),
+});
+
+const invalid = { username: undefined };
+const valid = { username: "123" };
+await schema.validateAsync(invalid); // returns { username: 'str' }
+
+await schema.validateAsync(valid); // returns undefined
 ```

@@ -2,6 +2,7 @@
 
 - [required](#required)
 - [of](#of)
+- [ofAsync](#ofAsync)
 - [minLength](#minLength)
 - [maxLength](#maxLength)
 - [mustContain](#mustContain)
@@ -47,6 +48,10 @@ schema.validate({
   names: ["Geralt"],
 }); // returns undefined;
 ```
+
+## ofAsync
+
+If you are using async schema validation, please use `ofAsync` instead of the normal `of`
 
 ## minLength
 

@@ -2,6 +2,7 @@
 
 - [required](#required)
 - [of](#of)
+- [ofAsync](#ofAsync)
 - [minLength](#minLength)
 - [maxLength](#maxLength)
 - [mustContain](#mustContain)
@@ -47,6 +48,10 @@ schema.validate({
   names: ["Geralt"],
 }); // returns undefined;
 ```
+
+## ofAsync
+
+If you are using async schema validation, please use `ofAsync` instead of the normal `of`
 
 ## minLength
 
@@ -141,13 +146,13 @@ Example:
 ```js
 const isEven = (value) => value % 2 === 0;
 
-const validator = Nope.array().every(isEven, 'everyError');
+const validator = Nope.array().every(isEven, "everyError");
 
-validator.validate(undefined) // returns undefined
-validator.validate([]) // returns undefined
-validator.validate([2,4,6]) // returns undefined
-validator.validate([1,2,4]) // returns 'everyError'
-validator.validate([1,3,5]) // returns 'everyError'
+validator.validate(undefined); // returns undefined
+validator.validate([]); // returns undefined
+validator.validate([2, 4, 6]); // returns undefined
+validator.validate([1, 2, 4]); // returns 'everyError'
+validator.validate([1, 3, 5]); // returns 'everyError'
 ```
 
 ## some
