@@ -1,4 +1,4 @@
-Wiki docs is still in progress
+Wiki docs are still in progress
 
 `boolean`, `date`, `number`, and `string` implement the `Primitive` API.
 
@@ -14,9 +14,13 @@ Signature:
 
 `key` - set of keys (or a single key) that the `is` predicate should run on. Note that you can access the parent object(s) by using the ../ syntax as shown in the 2nd example
 
-conditionObject:
+`conditionObject`:
 
 `is` - a boolean flag (which will run the .every method on the values and assert the against the passed `is`) or a predicate that will decide what schema will be active at that moment.
+
+`then` - schema in case `is` param is truthy
+
+`otherwise` - schema in case the `is` param is falsy 
 
 Example:
 
