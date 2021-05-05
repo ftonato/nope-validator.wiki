@@ -136,7 +136,7 @@ schema.validateAt("foo[1].bar", rootValue); // returns 'tooLong';
 
 ## validateAsync
 
-If you plan to use async validations, you should use this instead [validate](#validate)
+If you plan to use async validations, you should use this instead of [validate](#validate)
 
 Signature:
 
