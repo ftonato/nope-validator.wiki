@@ -1,6 +1,5 @@
 ### Documentation
 
-- [[Primitives|Primitives]]
 - [[Date|Date]]
 - [[String|String]]
 - [[Number|Number]]
