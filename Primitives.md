@@ -10,7 +10,9 @@
 - [test](#test)
 - [validate](#validate)
 
-### when
+---
+
+## when
 
 Conditional validation of a key
 
@@ -98,7 +100,7 @@ expect(schema.validate(invalidInput1)).toEqual({
 
 ---
 
-### oneOf
+## oneOf
 
 Asserts if the entry is one of the defined options
 
@@ -116,7 +118,7 @@ Nope.string().oneOf(["a", "b", "c"]).validate("d"); // returns the error message
 
 ---
 
-### notOneOf
+## notOneOf
 
 Asserts if the entry is none of the defined options
 
@@ -132,7 +134,7 @@ Nope.string().notOneOf([1, 2, 3]).validate(5); // returns undefined
 Nope.string().notOneOf([1, 2, 3]).validate(2); // returns the error message
 ```
 
-### required
+## required
 
 Asserts if the entry is not nil (undefined or null)
 
@@ -150,7 +152,7 @@ Nope.string().required().validate(); // returns the error message
 
 ---
 
-### notAllowed
+## notAllowed
 
 Asserts if the entry is nil
 
@@ -168,7 +170,7 @@ Nope.string().notAllowed().validate("42"); // returns the error message
 
 ---
 
-### test
+## test
 
 Add a custom rule
 
@@ -190,7 +192,7 @@ Nope.string()
 
 ---
 
-### validate
+## validate
 
 Runs the rule chain against an entry
 

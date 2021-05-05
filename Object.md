@@ -7,7 +7,9 @@
 - [validateAt](#validateAt)
 - **Missing: validateAsync**
 
-### shape
+---
+
+## shape
 
 Sets the shape of the object. Use Nope validators as values
 
@@ -31,7 +33,7 @@ const errors = schema.validate({
 console.log(errors); // { email: 'Please provide a valid email', }
 ```
 
-### extend
+## extend
 
 Extends the schema of an already defined NopeObject
 
@@ -62,7 +64,7 @@ userSchema.validate({
 }); // returns { confirmPassword: 'Passwords don\'t match' }
 ```
 
-### noUnknown
+## noUnknown
 
 Return an error message if the entry contains keys that are not defined in the schema
 
@@ -85,7 +87,7 @@ schema.validate({
 }); // returns 'no unknown keys';
 ```
 
-### validate
+## validate
 
 Run the validators against the passed entry. Note that this function is synchronous and will not resolve promises. For resolving promises see validateAsync
 
@@ -97,7 +99,7 @@ Example:
 
 See examples above
 
-### validateAt
+## validateAt
 
 Run only one validator of the object
 
