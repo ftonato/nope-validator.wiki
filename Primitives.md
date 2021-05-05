@@ -1,8 +1,6 @@
-Wiki docs are still in progress
+# Nope Primitive Documentation
 
 `boolean`, `date`, `number`, and `string` implement the `Primitive` API.
-
-# Primitive Documentation:
 
 ### when
 
