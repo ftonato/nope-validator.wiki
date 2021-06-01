@@ -7,6 +7,7 @@
 - [lessThan](#lessThan)
 - [positive](#positive)
 - [negative](#negative)
+- [between](#between)
 {{primitives.toc.md}}
 
 
@@ -114,6 +115,22 @@ Nope.number()
 Nope.number()
   .negative('error message')
   .validate(42); // returns the error message
+```
+
+## between
+
+Asserts if the entry's length is between a range
+
+Signature:
+
+`public between(sizeStart: number, sizeEnd: number, atLeastMessage: String, atMostMessage: String)`
+
+Example:
+
+```js
+Nope.string().between(3, 5).validate(4) // returns undefined;
+Nope.string().between(3, 5).validate(1) // returns the error message;
+Nope.string().between(3, 5).validate(42) // returns the error message;
 ```
 
 {{primitives.docs.md}}
