@@ -125,7 +125,7 @@ Nope.number()
 
 ## between
 
-Asserts if the entry's length is between a range
+Asserts if the entry is between a range
 
 Signature:
 
