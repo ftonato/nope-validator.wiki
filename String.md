@@ -8,6 +8,7 @@
 - [max](#max)
 - [lessThan](#lessThan)
 - [exactLength](#exactLength)
+- [between](#between)
 - [when](#when)
 - [oneOf](#oneOf)
 - [notOneOf](#notOneOf)
@@ -129,6 +130,22 @@ Example:
 Nope.string().exactLength(4).validate("test"); // returns undefined
 
 Nope.string().exactLength(4).validate("testing"); // returns the error message
+```
+
+## between
+
+Asserts if the entry's length is between a range
+
+Signature:
+
+`public between(startLength: number, endLength: number, atLeastMessage: String, atMostMessage: String)`
+
+Example:
+
+```js
+Nope.string().between(3, 5).validate('test') // returns undefined;
+Nope.string().between(3, 5).validate('42') // returns the error message;
+Nope.string().between(3, 5).validate('magical') // returns the error message;
 ```
 
 ## when
