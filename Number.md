@@ -7,6 +7,7 @@
 - [lessThan](#lessThan)
 - [positive](#positive)
 - [negative](#negative)
+- [between](#between)
 - [when](#when)
 - [oneOf](#oneOf)
 - [notOneOf](#notOneOf)
