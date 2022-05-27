@@ -3,6 +3,7 @@
 - [regex](#regex)
 - [url](#url)
 - [email](#email)
+- [trim](#trim)
 - [min](#min)
 - [greaterThan](#greaterThan)
 - [max](#max)
@@ -66,6 +67,22 @@ Example:
 Nope.string().email().validate("test@gmail.com"); // returns undefined
 
 Nope.string().email().validate("testgmail.com"); // returns the error message
+```
+
+## trim
+
+It should remove the string provided (entry) without whitespace
+
+Signature:
+
+`trim()`
+
+Example:
+
+```js
+Nope.string().trim().email().validate(' a@b.com '); // returns the default string
+
+Nope.string().email().validate(' a@b.com '); // returns the error message
 ```
 
 ## min
