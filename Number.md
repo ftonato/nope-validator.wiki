@@ -8,6 +8,15 @@
 - [positive](#positive)
 - [negative](#negative)
 - [between](#between)
+- [default](#default)
+- [getDefault](#getDefault)
+- [nullable](#nullable)
+- [nonNullable](#nonNullable)
+- [defined](#defined)
+- [optional](#optional)
+- [notRequired](#notRequired)
+- [isValid](#isValid)
+- [isValidSync](#isValidSync)
 - [when](#when)
 - [oneOf](#oneOf)
 - [notOneOf](#notOneOf)
@@ -138,6 +147,165 @@ Nope.string().between(3, 5).validate(4) // returns undefined;
 Nope.string().between(3, 5).validate(1) // returns the error message;
 Nope.string().between(3, 5).validate(42) // returns the error message;
 ```
+
+## default
+
+Set a fallback value used when the input is `undefined`.
+
+Signature:
+
+`default(value: T)`
+
+Defaults apply only when the input is `undefined`. They do not replace `null`, empty strings, `false`, `0`, or empty arrays.
+
+Example:
+
+```js
+const schema = Nope.string().default("Anonymous");
+
+schema.validate(undefined); // returns undefined (uses "Anonymous")
+schema.validate(null); // does not use the default
+```
+
+---
+
+## getDefault
+
+Returns the value set by `default()`, or `undefined` if no default was configured.
+
+Signature:
+
+`getDefault(): T | undefined`
+
+Example:
+
+```js
+Nope.string().default("Anonymous").getDefault(); // "Anonymous"
+Nope.string().getDefault(); // undefined
+```
+
+---
+
+## nullable
+
+Allows `null` as a valid value. Does not automatically allow `undefined`.
+
+Signature:
+
+`nullable()`
+
+Example:
+
+```js
+Nope.string().nullable().validate(null); // returns undefined
+Nope.string().nullable().defined().validate(undefined); // returns error message
+```
+
+---
+
+## nonNullable
+
+Rejects `null`. This is the default behavior unless `nullable()` was called.
+
+Signature:
+
+`nonNullable(message?: string)`
+
+Example:
+
+```js
+Nope.string().nonNullable("no null").validate(null); // returns "no null"
+```
+
+---
+
+## defined
+
+Rejects `undefined`. Does not affect `null` handling — use `nullable()` / `nonNullable()` for that.
+
+Signature:
+
+`defined(message?: string)`
+
+Example:
+
+```js
+Nope.string().defined("must be defined").validate(undefined); // returns "must be defined"
+Nope.string().defined().validate("hello"); // returns undefined
+```
+
+---
+
+## optional
+
+Allows `undefined`. Does not automatically allow or reject `null`.
+
+Signature:
+
+`optional()`
+
+Example:
+
+```js
+Nope.string().optional().email().validate(undefined); // returns undefined
+Nope.string().optional().email().validate("not-an-email"); // returns error message
+```
+
+---
+
+## notRequired
+
+Alias for `optional()`.
+
+Signature:
+
+`notRequired()`
+
+Example:
+
+```js
+Nope.string().notRequired().validate(undefined); // returns undefined
+```
+
+---
+
+## isValid
+
+Returns a `Promise<boolean>` indicating whether the value passes validation. Does not throw validation errors.
+
+Signature:
+
+`isValid(entry?: T, context?: object): Promise<boolean>`
+
+Example:
+
+```js
+const schema = Nope.string().email();
+
+await schema.isValid("test@example.com"); // true
+await schema.isValid("invalid"); // false
+```
+
+---
+
+## isValidSync
+
+Synchronous version of `isValid()`. Returns a boolean and does not throw validation errors.
+
+Signature:
+
+`isValidSync(entry?: T, context?: object): boolean`
+
+Example:
+
+```js
+const schema = Nope.string().email();
+
+schema.isValidSync("test@example.com"); // true
+schema.isValidSync("invalid"); // false
+```
+
+---
 
 ## when
 

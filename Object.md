@@ -2,7 +2,13 @@
 
 - [shape](#shape)
 - [extend](#extend)
+- [pick](#pick)
+- [omit](#omit)
+- [stripUnknown](#stripUnknown)
+- [getDefault](#getDefault)
 - [noUnknown](#noUnknown)
+- [isValid](#isValid)
+- [isValidSync](#isValidSync)
 - [validate](#validate)
 - [validateAt](#validateAt)
 - [validateAsync](#validateAsync)
@@ -64,6 +70,79 @@ userSchema.validate({
 }); // returns { confirmPassword: 'Passwords don\'t match' }
 ```
 
+## pick
+
+Creates a new object schema containing only the selected keys. The original schema is not mutated. Non-existing keys are silently ignored.
+
+Signature:
+
+`pick(keys: string[]): NopeObject`
+
+Example:
+
+```js
+const userSchema = Nope.object().shape({
+  name: Nope.string().required(),
+  email: Nope.string().email(),
+  password: Nope.string().required(),
+});
+
+const credentialsSchema = userSchema.pick(["email", "password"]);
+```
+
+## omit
+
+Creates a new object schema excluding the selected keys. The original schema is not mutated. Non-existing keys are silently ignored.
+
+Signature:
+
+`omit(keys: string[]): NopeObject`
+
+Example:
+
+```js
+const publicUserSchema = userSchema.omit(["password"]);
+```
+
+## stripUnknown
+
+Removes unknown keys from the input during validation instead of failing. Does not mutate the original input object.
+
+Nested objects only strip unknown keys if they also use `stripUnknown()`.
+
+Signature:
+
+`stripUnknown()`
+
+Example:
+
+```js
+const schema = Nope.object()
+  .shape({ name: Nope.string().required() })
+  .stripUnknown();
+
+schema.validate({ name: "Lucas", admin: true }); // returns undefined
+```
+
+## getDefault
+
+Collects default values from child field schemas. Returns `undefined` if no child defines a default.
+
+Signature:
+
+`getDefault(): object | undefined`
+
+Example:
+
+```js
+const schema = Nope.object().shape({
+  name: Nope.string().default("Anonymous"),
+  active: Nope.boolean().default(true),
+});
+
+schema.getDefault(); // { name: "Anonymous", active: true }
+```
+
 ## noUnknown
 
 Return an error message if the entry contains keys that are not defined in the schema
@@ -85,6 +164,40 @@ schema.validate({
   name: "Jonathan",
   password: "birdybird",
 }); // returns 'no unknown keys';
+```
+
+## isValid
+
+Returns a `Promise<boolean>` indicating whether the object passes validation. Does not throw validation errors.
+
+Signature:
+
+`isValid(entry: object, context?: object): Promise<boolean>`
+
+Example:
+
+```js
+const schema = Nope.object().shape({
+  email: Nope.string().email(),
+});
+
+await schema.isValid({ email: "test@example.com" }); // true
+await schema.isValid({ email: "bad" }); // false
+```
+
+## isValidSync
+
+Synchronous version of `isValid()`.
+
+Signature:
+
+`isValidSync(entry: object, context?: object, options?: { abortEarly?: boolean }): boolean`
+
+Example:
+
+```js
+schema.isValidSync({ email: "test@example.com" }); // true
+schema.isValidSync({ email: "bad" }); // false
 ```
 
 ## validate

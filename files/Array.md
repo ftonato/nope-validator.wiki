@@ -9,6 +9,8 @@
 - [hasOnly](#hasOnly)
 - [every](#every)
 - [some](#some)
+- [length](#length)
+{{primitives.toc.md}}
 
 ---
 
@@ -176,3 +178,20 @@ validator.validate([1,2,3]) // returns undefined
 validator.validate([2,4,6]) // returns undefined
 validator.validate([1,3,5]) // returns 'whereSomeError'
 ```
+
+## length
+
+Asserts if the array has exactly the given number of items.
+
+Signature:
+
+`length(size: number, message?: string)`
+
+Example:
+
+```js
+Nope.array().length(3).validate(["a", "b", "c"]); // returns undefined
+Nope.array().length(3).validate(["a"]); // returns the error message
+```
+
+{{primitives.docs.md}}

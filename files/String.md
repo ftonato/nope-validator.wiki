@@ -8,6 +8,8 @@
 - [max](#max)
 - [lessThan](#lessThan)
 - [exactLength](#exactLength)
+- [length](#length)
+- [uuid](#uuid)
 - [between](#between)
 {{primitives.toc.md}}
 
@@ -124,6 +126,36 @@ Example:
 Nope.string().exactLength(4).validate("test"); // returns undefined
 
 Nope.string().exactLength(4).validate("testing"); // returns the error message
+```
+
+## length
+
+Alias for [exactLength](#exactLength). Validates that the string has exactly the given number of characters.
+
+Signature:
+
+`length(size: number, message?: string)`
+
+Example:
+
+```js
+Nope.string().length(5).validate("hello"); // returns undefined
+Nope.string().length(5).validate("hi"); // returns the error message
+```
+
+## uuid
+
+Asserts if the entry is a valid UUID string (v1, v4, v5, and other standard formats).
+
+Signature:
+
+`uuid(message?: string)`
+
+Example:
+
+```js
+Nope.string().uuid().validate("550e8400-e29b-41d4-a716-446655440000"); // returns undefined
+Nope.string().uuid("bad id").validate("not-a-uuid"); // returns "bad id"
 ```
 
 ## between

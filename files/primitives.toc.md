@@ -1,5 +1,14 @@
 .ignore
 
+- [default](#default)
+- [getDefault](#getDefault)
+- [nullable](#nullable)
+- [nonNullable](#nonNullable)
+- [defined](#defined)
+- [optional](#optional)
+- [notRequired](#notRequired)
+- [isValid](#isValid)
+- [isValidSync](#isValidSync)
 - [when](#when)
 - [oneOf](#oneOf)
 - [notOneOf](#notOneOf)
